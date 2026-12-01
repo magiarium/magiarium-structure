@@ -9,4 +9,4 @@ export type ValidateResult = ApiResultBase<undefined>;
  */
 export declare const validateBlogItem: ({ itemData, }: {
     itemData: ItemData<"blog">;
-}) => Promise<ApiResultBase<undefined>>;
+}) => ApiResultBase<undefined>;

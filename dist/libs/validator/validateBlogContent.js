@@ -7,7 +7,7 @@ import { toErrorDetails } from './toErrorDetails';
  * @param params.itemData アイテムデータ
  * @returns 検証結果
  */
-export const validateBlogItem = async ({ itemData, }) => {
+export const validateBlogItem = ({ itemData, }) => {
     // データチェック
     const validateItemDataResult = SCHEMA_BLOG_ITEM.safeParse(itemData);
     if (!validateItemDataResult.success) {

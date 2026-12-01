@@ -11,11 +11,11 @@ export type ValidateResult = ApiResultBase<undefined>;
  * @param params.itemData アイテムデータ
  * @returns 検証結果
  */
-export const validateBlogItem = async ({
+export const validateBlogItem = ({
   itemData,
 }: {
   itemData: ItemData<'blog'>;
-}): Promise<ApiResultBase<undefined>> => {
+}): ApiResultBase<undefined> => {
   // データチェック
   const validateItemDataResult = SCHEMA_BLOG_ITEM.safeParse(itemData);
   if (!validateItemDataResult.success) {
