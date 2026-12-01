@@ -29,6 +29,8 @@ export type ErrorDetail = {
   errorType: ErrorType;
   /** エラー内容 */
   issue: string;
+  /** カスタム */
+  custom?: Record<string, unknown>;
 };
 
 /** LastEvaluatedKey */
