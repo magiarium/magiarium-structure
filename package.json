@@ -17,6 +17,7 @@
   "sideEffects": false,
   "dependencies": {
     "@tiptap/core": "^3.31.3",
+    "dayjs": "^1.11.23",
     "lodash": "^4.18.1",
     "zod": "^4.3.6"
   },
