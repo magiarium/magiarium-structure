@@ -250,10 +250,12 @@ const SCHEMA_TIPTAP_NODE_IMAGE = z.object({
             .number({
             error: '[画像] widthはnumber型にしてください。 ※こちらはTiptapによるリサイズ表示用の任意項目の値のため、画像原寸はoriginalWidthに指定してください。',
         })
+            .nullable()
             .optional(), height: z
             .number({
             error: '[画像] heightはnumber型にしてください。※こちらはTiptapによるリサイズ表示用の任意項目のため、画像原寸はoriginalHeightに指定してください。',
         })
+            .nullable()
             .optional() }), {
         error: '[画像] attrsは必須項目です。',
     }),
@@ -355,6 +357,7 @@ const SCHEMA_TIPTAP_NODE_TABLE_HEADER = z.object({
             .enum(ALIGNS, {
             error: `[テーブルヘッダー] alignに不正な値が設定されました。enum=[${ALIGNS.join(',')}].`,
         })
+            .nullable()
             .optional(),
     }, {
         error: '[テーブルヘッダー] attrsは必須項目です。',
@@ -395,6 +398,7 @@ const SCHEMA_TIPTAP_NODE_TABLE_CELL = z.object({
             .enum(ALIGNS, {
             error: `[テーブルセル] alignに不正な値が設定されました。enum=[${ALIGNS.join(',')}].`,
         })
+            .nullable()
             .optional(),
     }, {
         error: '[テーブルセル] attrsは必須項目です。',
@@ -407,7 +411,7 @@ const SCHEMA_TIPTAP_NODE_TABLE_CELL = z.object({
 const SCHEMA_TIPTAP_NODE_TABLE_ROW = z.object({
     type: z.literal('tableRow'),
     content: z
-        .array(z.union([SCHEMA_TIPTAP_NODE_TABLE_CELL, SCHEMA_TIPTAP_NODE_TABLE_HEADER], {
+        .array(z.discriminatedUnion('type', [SCHEMA_TIPTAP_NODE_TABLE_CELL, SCHEMA_TIPTAP_NODE_TABLE_HEADER], {
         error: '[テーブル行] テーブル行要素のコンテンツには"テーブルヘッダー"、あるいは"テーブルセル"のみ指定可能です。',
     }), { error: '[テーブル行] コンテンツは必須項目です。' })
         .min(1, {

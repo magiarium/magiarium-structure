@@ -15,7 +15,9 @@ export const toErrorDetails = (
   return zodError.issues.map((issue) => ({
     field: issue.path.join('.'),
     errorType: 'VALIDATION_ERROR',
-    issue: issue.message + `\n value=[${getValueByPath(input, issue.path)}].`,
+    issue:
+      issue.message +
+      `\n value=[${JSON.stringify(getValueByPath(input, issue.path))}].`,
   }));
 };
 

@@ -451,6 +451,7 @@ const SCHEMA_TIPTAP_NODE_TABLE_HEADER = z.object({
         .enum(ALIGNS, {
           error: `[テーブルヘッダー] alignに不正な値が設定されました。enum=[${ALIGNS.join(',')}].`,
         })
+        .nullable()
         .optional(),
     },
     {
@@ -505,6 +506,7 @@ const SCHEMA_TIPTAP_NODE_TABLE_CELL = z.object({
         .enum(ALIGNS, {
           error: `[テーブルセル] alignに不正な値が設定されました。enum=[${ALIGNS.join(',')}].`,
         })
+        .nullable()
         .optional(),
     },
     {
@@ -521,7 +523,8 @@ const SCHEMA_TIPTAP_NODE_TABLE_ROW = z.object({
   type: z.literal('tableRow'),
   content: z
     .array(
-      z.union(
+      z.discriminatedUnion(
+        'type',
         [SCHEMA_TIPTAP_NODE_TABLE_CELL, SCHEMA_TIPTAP_NODE_TABLE_HEADER],
         {
           error:
