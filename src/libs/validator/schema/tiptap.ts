@@ -311,12 +311,14 @@ const SCHEMA_TIPTAP_NODE_IMAGE = z.object({
           error:
             '[画像] widthはnumber型にしてください。 ※こちらはTiptapによるリサイズ表示用の任意項目の値のため、画像原寸はoriginalWidthに指定してください。',
         })
+        .nullable()
         .optional(),
       height: z
         .number({
           error:
             '[画像] heightはnumber型にしてください。※こちらはTiptapによるリサイズ表示用の任意項目のため、画像原寸はoriginalHeightに指定してください。',
         })
+        .nullable()
         .optional(),
     },
     {
