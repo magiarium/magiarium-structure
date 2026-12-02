@@ -7,6 +7,8 @@ export type ValidateResult = ApiResultBase<undefined>;
  * @param params.itemData アイテムデータ
  * @returns 検証結果
  */
-export declare const validateBlogItem: ({ itemData, }: {
-    itemData: ItemData<"blog">;
+export declare const validateBlogItem: ({
+  itemData,
+}: {
+  itemData: ItemData<'blog'>;
 }) => ApiResultBase<undefined>;

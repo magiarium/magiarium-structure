@@ -1,5 +1,5 @@
 import { ItemId, ItemType } from '../../item/common';
-import { ApiResultBase } from '../common';
+import { ApiResultBase, ErrorDetail } from '../common';
 
 export type PublishDraftItemDataRequest = {
   /** パスパラメータ */
@@ -12,4 +12,4 @@ export type PublishDraftItemDataRequest = {
 };
 
 /** 下書きアイテム公開結果 */
-export type PublishDraftItemDataResult = ApiResultBase<undefined>;
+export type PublishDraftItemDataResult = ApiResultBase<ErrorDetail[]>;

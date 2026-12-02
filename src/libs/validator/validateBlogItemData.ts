@@ -1,8 +1,7 @@
-import { ApiResultBase, ItemData } from '../../constans';
+import { ItemData } from '../../constans';
 import { SCHEMA_BLOG_ITEM } from './schema';
 import { toErrorDetails } from './toErrorDetails';
-
-export type ValidateResult = ApiResultBase<undefined>;
+import { ValidateResult } from './validateItemData';
 
 /**
  * ブログアイテムのバリデート処理
@@ -11,11 +10,9 @@ export type ValidateResult = ApiResultBase<undefined>;
  * @param params.itemData アイテムデータ
  * @returns 検証結果
  */
-export const validateBlogItem = ({
-  itemData,
-}: {
-  itemData: ItemData<'blog'>;
-}): ApiResultBase<undefined> => {
+export const validateBlogItemData = (
+  itemData: ItemData<'blog'>
+): ValidateResult => {
   // データチェック
   const validateItemDataResult = SCHEMA_BLOG_ITEM.safeParse(itemData);
   if (!validateItemDataResult.success) {

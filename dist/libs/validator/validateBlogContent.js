@@ -7,20 +7,20 @@ import { toErrorDetails } from './toErrorDetails';
  * @param params.itemData アイテムデータ
  * @returns 検証結果
  */
-export const validateBlogItem = ({ itemData, }) => {
-    // データチェック
-    const validateItemDataResult = SCHEMA_BLOG_ITEM.safeParse(itemData);
-    if (!validateItemDataResult.success) {
-        return {
-            success: false,
-            error: {
-                message: 'ブログアイテムのデータ構造が不正です。',
-                details: toErrorDetails(itemData, validateItemDataResult.error),
-            },
-        };
-    }
+export const validateBlogItem = ({ itemData }) => {
+  // データチェック
+  const validateItemDataResult = SCHEMA_BLOG_ITEM.safeParse(itemData);
+  if (!validateItemDataResult.success) {
     return {
-        success: true,
-        results: undefined,
+      success: false,
+      error: {
+        message: 'ブログアイテムのデータ構造が不正です。',
+        details: toErrorDetails(itemData, validateItemDataResult.error),
+      },
     };
+  }
+  return {
+    success: true,
+    results: undefined,
+  };
 };

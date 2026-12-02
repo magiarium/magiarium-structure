@@ -1,2 +1,3 @@
 export * from './toErrorDetails';
-export * from './validateBlogContent';
+export * from './validateBlogItemData';
+export * from './validateItemData';
