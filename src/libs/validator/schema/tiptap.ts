@@ -703,22 +703,7 @@ const SCHEMA_TIPTAP_NODE_LINK_CARD = z.object({
       href: z
         .string({ error: '[リンクカード] hrefは必須項目です。' })
         .min(1, { error: '[リンクカード] hrefは空文字を許可していません。' }),
-      thumbnail: z.object(
-        {
-          ...SCHEMA_IMAGE_METADATA.shape,
-          originalHeight: z.literal(800, {
-            error:
-              '[リンクカード] サムネイル画像のoriginalHeightは `800` の固定値です。',
-          }),
-          originalWidth: z.literal(1200, {
-            error:
-              '[リンクカード] サムネイル画像のoriginalWidthは `1200` の固定値です。',
-          }),
-        },
-        {
-          error: '[リンクカード] thumbnailは必須項目です。',
-        }
-      ),
+      thumbnail: SCHEMA_IMAGE_METADATA,
       title: z
         .string({
           error:
