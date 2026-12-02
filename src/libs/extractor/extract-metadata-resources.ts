@@ -7,7 +7,7 @@ import { ExtractedResource } from './type';
  * @param itemData アイテムデータ
  * @returns リソース抽出データ
  */
-export const extractMetadataResource = (
+export const extractMetadataResources = (
   itemData: ItemData
 ): ExtractedResource[] => {
   const result: ExtractedResource[] = [];

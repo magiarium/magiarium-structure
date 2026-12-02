@@ -1,2 +1,3 @@
-export * from './extract-blog-resource';
-export * from './extract-metadata-resource';
+export * from './extract-blog-resources';
+export * from './extract-item-resources';
+export * from './extract-metadata-resources';

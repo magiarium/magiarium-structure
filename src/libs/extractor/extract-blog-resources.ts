@@ -1,5 +1,5 @@
 import { ItemData } from '../../constans';
-import { extractMetadataResource } from './extract-metadata-resource';
+import { extractMetadataResources } from './extract-metadata-resources';
 import { ExtractedResource } from './type';
 
 /**
@@ -13,10 +13,10 @@ export const extractBlogResources = (
 ): ExtractedResource[] => {
   const result: ExtractedResource[] = [];
   // メタデータ(共通)
-  result.push(...extractMetadataResource(itemData));
+  result.push(...extractMetadataResources(itemData));
 
   // コンテンツ
-  result.push(...extractBlogContentResource(itemData));
+  result.push(...extractBlogContentResources(itemData));
 
   return result;
 };
@@ -27,7 +27,7 @@ export const extractBlogResources = (
  * @param itemData アイテムデータオブジェクト
  * @returns リソース抽出データ
  */
-const extractBlogContentResource = (
+const extractBlogContentResources = (
   itemData: ItemData<'blog'>
 ): ExtractedResource[] => {
   const resources: ExtractedResource[] = [];

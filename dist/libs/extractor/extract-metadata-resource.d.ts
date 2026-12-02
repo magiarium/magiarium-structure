@@ -6,4 +6,6 @@ import { ExtractedResource } from './type';
  * @param itemData アイテムデータ
  * @returns リソース抽出データ
  */
-export declare const extractMetadataResource: (itemData: ItemData) => ExtractedResource[];
+export declare const extractMetadataResource: (
+  itemData: ItemData
+) => ExtractedResource[];
