@@ -1,5 +1,5 @@
 import { ImageMetadata } from '../common';
-import { MemberMessage } from './message';
+import { MemberId, MemberMessage } from './message';
 
 /**
  * メンバー情報
@@ -13,13 +13,15 @@ export type MemberInfo = MemberProfile & {
  */
 export type MemberProfile = {
   /** メンバーID */
-  memberId: string;
+  memberId: MemberId;
   /** 名前 */
   name: string;
   /** 自己紹介 */
   selfIntroduction: string;
-  /** アイコン */
+  /** アイコン画像 */
   icon: ImageMetadata;
+  /** ヘッダー画像 */
+  header: ImageMetadata;
   /** 外部サービス */
   externalService: ExternalService[];
 };

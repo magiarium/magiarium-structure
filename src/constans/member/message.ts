@@ -4,14 +4,20 @@ import { DateTimeString } from '../common';
 /** メッセージ本体 */
 export type Message = JSONContent;
 
+/** メンバーID */
+export type MemberId = string;
+
+/** メッセージID */
+export type MessageId = DateTimeString;
+
 /**
  * メンバーメッセージ
  */
 export type MemberMessage = {
   /** メッセージID */
-  messageId: string;
+  messageId: MessageId;
   /** メンバーID */
-  memberId: string;
+  memberId: MemberId;
   /** メッセージコンテンツ */
   content: Message;
   /** 投稿日時 */
