@@ -5,6 +5,7 @@ export declare const SCHEMA_BLOG_ITEM: import("zod").ZodObject<{
         public: "public";
     }>;
     title: import("zod").ZodString;
+    author: import("zod").ZodString;
     description: import("zod").ZodString;
     thumbnailImage: import("zod").ZodObject<{
         originalHeight: import("zod").ZodLiteral<515>;
