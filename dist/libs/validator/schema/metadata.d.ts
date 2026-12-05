@@ -6,6 +6,7 @@ export declare const SCHEMA_BLOG_ITEM_METADATA: z.ZodObject<{
         public: "public";
     }>;
     title: z.ZodString;
+    author: z.ZodString;
     description: z.ZodString;
     thumbnailImage: z.ZodObject<{
         originalHeight: z.ZodLiteral<515>;

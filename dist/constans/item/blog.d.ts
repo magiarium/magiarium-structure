@@ -11,6 +11,8 @@ export type BlogItemMetadata = {
     itemState: ItemState;
     /** ページタイトル */
     title: string;
+    /** 作者 */
+    author: string;
     /** ページ説明 */
     description: string;
     /** 検索条件 */

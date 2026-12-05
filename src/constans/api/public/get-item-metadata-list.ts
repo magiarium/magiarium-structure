@@ -1,5 +1,9 @@
 import { ItemMetadata, ItemType } from '../../item/common';
-import { ApiResultBase, LastEvaluatedKey, OrderByType } from '../common';
+import {
+  ApiResultBase,
+  LastEvaluatedKey,
+  MetadataOrderByType,
+} from '../common';
 
 export type GetPublicItemMetadataListRequest<T extends ItemType = ItemType> = {
   /** パスパラメータ */
@@ -15,7 +19,7 @@ export type GetPublicItemMetadataListRequest<T extends ItemType = ItemType> = {
       }
     | {
         /** 並び順 */
-        orderBy?: OrderByType;
+        orderBy?: MetadataOrderByType;
         /** 取得上限数 */
         limit?: number;
         /** 前回検索時最後の主キー */

@@ -29,9 +29,12 @@ export type LastEvaluatedKey = {
     gsiPk: string;
     gsiSk: string;
 };
-/** 並び順種別 */
-export declare const ORDER_BY_TYPE: readonly ["published_at_desc", "published_at_asc", "view_count_desc", "view_count_asc"];
-export type OrderByType = (typeof ORDER_BY_TYPE)[number];
+/** メタデータ並び順種別 */
+export declare const METADATA_ORDER_BY_TYPE: readonly ["published_at_desc", "published_at_asc", "view_count_desc", "view_count_asc"];
+export type MetadataOrderByType = (typeof METADATA_ORDER_BY_TYPE)[number];
+/** メッセージ並び順種別 */
+export declare const MESSAGE_ORDER_BY_TYPE: readonly ["post_at_desc", "post_at_asc"];
+export type MessageOrderByType = (typeof MESSAGE_ORDER_BY_TYPE)[number];
 /**
  * API例外処理用のカスタムエラークラス
  *

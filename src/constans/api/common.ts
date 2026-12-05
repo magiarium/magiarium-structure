@@ -41,14 +41,18 @@ export type LastEvaluatedKey = {
   gsiSk: string;
 };
 
-/** 並び順種別 */
-export const ORDER_BY_TYPE = [
+/** メタデータ並び順種別 */
+export const METADATA_ORDER_BY_TYPE = [
   'published_at_desc',
   'published_at_asc',
   'view_count_desc',
   'view_count_asc',
 ] as const;
-export type OrderByType = (typeof ORDER_BY_TYPE)[number];
+export type MetadataOrderByType = (typeof METADATA_ORDER_BY_TYPE)[number];
+
+/** メッセージ並び順種別 */
+export const MESSAGE_ORDER_BY_TYPE = ['post_at_desc', 'post_at_asc'] as const;
+export type MessageOrderByType = (typeof MESSAGE_ORDER_BY_TYPE)[number];
 
 /**
  * API例外処理用のカスタムエラークラス

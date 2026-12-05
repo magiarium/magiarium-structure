@@ -6,13 +6,15 @@ export const ERROR_TYPE = [
     'AUTHORIZATION_ERROR',
     'NOT_FOUND',
 ];
-/** 並び順種別 */
-export const ORDER_BY_TYPE = [
+/** メタデータ並び順種別 */
+export const METADATA_ORDER_BY_TYPE = [
     'published_at_desc',
     'published_at_asc',
     'view_count_desc',
     'view_count_asc',
 ];
+/** メッセージ並び順種別 */
+export const MESSAGE_ORDER_BY_TYPE = ['post_at_desc', 'post_at_asc'];
 /**
  * API例外処理用のカスタムエラークラス
  *

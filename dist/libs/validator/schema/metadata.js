@@ -20,6 +20,9 @@ const SCHEMA_ITEM_METADATA = z.object({
     title: z
         .string({ error: '[メタデータ] タイトルは必須項目です。' })
         .min(1, { error: '[メタデータ] タイトルは空を許可していません。' }),
+    author: z
+        .string({ error: '[メタデータ] 作者は必須項目です。' })
+        .min(1, { error: '[メタデータ] 作者は空を許可していません。' }),
     /** ページ説明 */
     description: z.string({
         error: '[メタデータ] descriptionは必須項目です。（空文字可）',
