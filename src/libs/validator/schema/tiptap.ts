@@ -233,7 +233,7 @@ const ALIGNS = ['left', 'center', 'right', 'justify'] as const;
 /**
  * Tiptapパラグラフノードのスキーマ
  */
-const SCHEMA_TIPTAP_NODE_PARAGRAPH = z.object({
+export const SCHEMA_TIPTAP_NODE_PARAGRAPH = z.object({
   type: z.literal('paragraph'),
   attrs: z
     .object({
@@ -354,7 +354,7 @@ const SCHEMA_TIPTAP_NODE_CAPTION = z
 /**
  * 画像フィギュアノードのスキーマ
  */
-const SCHEMA_TIPTAP_NODE_IMAGE_FIGURE = z.object({
+export const SCHEMA_TIPTAP_NODE_IMAGE_FIGURE = z.object({
   type: z.literal('imageFigure'),
   content: z.tuple(
     [SCHEMA_TIPTAP_NODE_IMAGE, SCHEMA_TIPTAP_NODE_CAPTION.optional()],
@@ -611,7 +611,7 @@ const SCHEMA_TIPTAP_NODE_YOUTUBE = z.object({
 /**
  * TiptapYoutubeフィギュアノードのスキーマ
  */
-const SCHEMA_TIPTAP_NODE_YOUTUBE_FIGURE = z.object({
+export const SCHEMA_TIPTAP_NODE_YOUTUBE_FIGURE = z.object({
   type: z.literal('youtubeFigure'),
 
   content: z.tuple([SCHEMA_TIPTAP_NODE_YOUTUBE], {
@@ -695,7 +695,7 @@ const SCHEMA_TIPTAP_NODE_TIPS = z.object({
 /**
  * Tiptapリンクカードノードのスキーマ
  */
-const SCHEMA_TIPTAP_NODE_LINK_CARD = z.object({
+export const SCHEMA_TIPTAP_NODE_LINK_CARD = z.object({
   type: z.literal('linkCard'),
 
   attrs: z.object(
