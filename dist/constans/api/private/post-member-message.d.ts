@@ -1,4 +1,4 @@
-import { JSONContent } from '@tiptap/core';
+import { Message } from '../../member';
 import { ApiResultBase } from '../common';
 /** メッセージ投稿リクエスト */
 export type PostMemberMessageRequest = {
@@ -8,7 +8,7 @@ export type PostMemberMessageRequest = {
         memberId: string;
     };
     /** ボディ */
-    body: JSONContent;
+    body: Message;
 };
 /** メンバーメッセージ投稿結果 */
 export type PostMemberMessageResult = ApiResultBase<undefined>;

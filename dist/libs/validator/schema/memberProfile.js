@@ -29,7 +29,7 @@ export const SCHEMA_MEMBER_PROFILE = z.object({
         error: '[メンバープロフィール] iconは必須項目です。',
     }),
     header: SCHEMA_IMAGE_METADATA,
-    externalService: z.array(z.object({
+    externalServices: z.array(z.object({
         icon: z.object(Object.assign(Object.assign({}, SCHEMA_IMAGE_METADATA.shape), { originalHeight: z.literal(32, {
                 error: '[メンバープロフィール] 外部サービスリンクのアイコン画像の高さは `32` の固定値を指定してください。',
             }), originalWidth: z.literal(32, {

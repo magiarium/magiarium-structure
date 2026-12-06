@@ -44,7 +44,7 @@ export const SCHEMA_MEMBER_PROFILE = z.object({
 
   header: SCHEMA_IMAGE_METADATA,
 
-  externalService: z.array(
+  externalServices: z.array(
     z.object(
       {
         icon: z.object(

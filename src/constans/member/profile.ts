@@ -26,7 +26,7 @@ export type MemberProfile = {
   /** ヘッダー画像 */
   header: ImageMetadata;
   /** 外部サービス */
-  externalService: ExternalService[];
+  externalServices: ExternalService[];
 };
 
 /**

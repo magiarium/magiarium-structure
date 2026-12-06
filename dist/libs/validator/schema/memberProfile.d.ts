@@ -19,7 +19,7 @@ export declare const SCHEMA_MEMBER_PROFILE: z.ZodObject<{
         originalWidth: z.ZodNumber;
         uploadedAt: z.ZodString;
     }, z.core.$strip>;
-    externalService: z.ZodArray<z.ZodObject<{
+    externalServices: z.ZodArray<z.ZodObject<{
         icon: z.ZodObject<{
             originalHeight: z.ZodLiteral<32>;
             originalWidth: z.ZodLiteral<32>;
