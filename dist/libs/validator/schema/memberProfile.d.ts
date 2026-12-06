@@ -1,0 +1,34 @@
+import z from 'zod';
+export declare const SCHEMA_MEMBER_PROFILE: z.ZodObject<{
+    memberId: z.ZodString;
+    name: z.ZodString;
+    selfIntroduction: z.ZodString;
+    icon: z.ZodObject<{
+        originalHeight: z.ZodLiteral<515>;
+        originalWidth: z.ZodLiteral<515>;
+        src: z.ZodString;
+        title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        alt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        uploadedAt: z.ZodString;
+    }, z.core.$strip>;
+    header: z.ZodObject<{
+        src: z.ZodString;
+        title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        alt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        originalHeight: z.ZodNumber;
+        originalWidth: z.ZodNumber;
+        uploadedAt: z.ZodString;
+    }, z.core.$strip>;
+    externalService: z.ZodArray<z.ZodObject<{
+        icon: z.ZodObject<{
+            originalHeight: z.ZodLiteral<32>;
+            originalWidth: z.ZodLiteral<32>;
+            src: z.ZodString;
+            title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            alt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            uploadedAt: z.ZodString;
+        }, z.core.$strip>;
+        label: z.ZodNullable<z.ZodString>;
+        href: z.ZodURL;
+    }, z.core.$strip>>;
+}, z.core.$strip>;

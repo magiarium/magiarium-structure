@@ -3,7 +3,13 @@ import { SCHEMA_MESSAGE } from './schema/message';
 import { toErrorDetails } from './toErrorDetails';
 import { ValidateResult } from './validateItemData';
 
-export const validateMessage = (message: Message): ValidateResult => {
+/**
+ * メンバーメッセージのバリデート処理
+ *
+ * @param message メッセージ
+ * @returns バリデート結果
+ */
+export const validateMemberMessage = (message: Message): ValidateResult => {
   const validateMessageResult = SCHEMA_MESSAGE.safeParse(message);
   if (!validateMessageResult.success) {
     return {

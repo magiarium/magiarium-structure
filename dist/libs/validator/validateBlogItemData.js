@@ -4,7 +4,7 @@ import { toErrorDetails } from './toErrorDetails';
  * ブログアイテムのバリデート処理
  * ※データ構造チェックのみ（リソースチェックは必要に応じて呼び出し元で実装）
  *
- * @param params.itemData アイテムデータ
+ * @param itemData アイテムデータ
  * @returns 検証結果
  */
 export const validateBlogItemData = (itemData) => {
