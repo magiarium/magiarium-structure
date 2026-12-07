@@ -2,7 +2,7 @@ import { DateTimeString } from '../../common';
 import { MemberMessage } from '../../member';
 import { ApiResultBase, LastEvaluatedKey, MessageOrderByType } from '../common';
 
-export type GetMemberMessageRequest = {
+export type SearchMemberMessageRequest = {
   /** パスパラメータ */
   params: {
     /** メンバーID */
@@ -11,8 +11,7 @@ export type GetMemberMessageRequest = {
 
   /**
    * クエリ
-   * ※.prevAccessDateTimeを使用した場合、orderByとlastEvaluatedKeyは使用不可（指定しても無視されるだけなので、型定義の時点でガード）
-   * ※．またprevAccessDateTime指定時にlimitを指定した場合、Xデーを基準に前後でlimit分取得するので結果は `limit * 2` 件になる仕様
+   * ※.prevAccessDateTimeを使用した場合、lastEvaluatedKeyは使用不可（指定しても無視されるだけなので、型定義の時点でガード）
    */
   query:
     | {
@@ -26,10 +25,15 @@ export type GetMemberMessageRequest = {
     | {
         /** 取得上限数 */
         limit?: number;
+        /** メッセージ並び順 */
+        orderBy: MessageOrderByType;
         /** 前回アクセスした日付 */
         prevAccessDateTime: DateTimeString;
       };
 };
 
 /** メンバーメッセージ取得結果 */
-export type GetMemberMessageResult = ApiResultBase<MemberMessage[]>;
+export type SearchMemberMessageResult = ApiResultBase<{
+  results: MemberMessage[];
+  lastEvaluatedKey: LastEvaluatedKey;
+}>;

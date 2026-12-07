@@ -13,12 +13,13 @@ export const validateMemberProfile = (memberProfile) => {
             success: false,
             error: {
                 message: 'メンバープロフィールのデータ構造が不正です。',
+                type: 'VALIDATION_ERROR',
                 details: toErrorDetails(memberProfile, validateMemberProfileResult.error),
             },
         };
     }
     return {
         success: true,
-        results: undefined,
+        data: undefined,
     };
 };

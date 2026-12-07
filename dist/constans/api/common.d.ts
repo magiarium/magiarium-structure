@@ -1,34 +1,28 @@
-export type ApiResultBase<T> = {
+export type ApiResultBase<T = undefined> = {
     success: true;
-    results: T;
+    data: T;
 } | {
     success: false;
     error: {
         message: string;
+        type: ErrorType;
         details?: ErrorDetail[];
     };
 };
 /** エラー種別 */
-export declare const ERROR_TYPE: readonly ["SYSTEM_ERROR", "BUSINESS_ERROR", "VALIDATION_ERROR", "AUTHORIZATION_ERROR", "NOT_FOUND"];
+export declare const ERROR_TYPE: readonly ["SYSTEM_ERROR", "BUSINESS_ERROR", "VALIDATION_ERROR", "PARAMETER_ERROR", "AUTHORIZATION_ERROR", "NOT_FOUND"];
 export type ErrorType = (typeof ERROR_TYPE)[number];
 /** エラー詳細 */
 export type ErrorDetail = {
     /** エラー発生箇所 */
     field: string;
-    /** エラー種別 */
-    errorType: ErrorType;
     /** エラー内容 */
     issue: string;
     /** カスタム */
     custom?: Record<string, unknown>;
 };
 /** LastEvaluatedKey */
-export type LastEvaluatedKey = {
-    pk: string;
-    sk: string;
-    gsiPk: string;
-    gsiSk: string;
-};
+export type LastEvaluatedKey = Record<string, unknown> | null;
 /** メタデータ並び順種別 */
 export declare const METADATA_ORDER_BY_TYPE: readonly ["published_at_desc", "published_at_asc", "view_count_desc", "view_count_asc"];
 export type MetadataOrderByType = (typeof METADATA_ORDER_BY_TYPE)[number];

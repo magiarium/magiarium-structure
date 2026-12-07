@@ -1,12 +1,13 @@
-export type ApiResultBase<T> =
+export type ApiResultBase<T = undefined> =
   | {
       success: true;
-      results: T;
+      data: T;
     }
   | {
       success: false;
       error: {
         message: string;
+        type: ErrorType;
         details?: ErrorDetail[];
       };
     };
@@ -16,6 +17,7 @@ export const ERROR_TYPE = [
   'SYSTEM_ERROR',
   'BUSINESS_ERROR',
   'VALIDATION_ERROR',
+  'PARAMETER_ERROR',
   'AUTHORIZATION_ERROR',
   'NOT_FOUND',
 ] as const;
@@ -25,8 +27,6 @@ export type ErrorType = (typeof ERROR_TYPE)[number];
 export type ErrorDetail = {
   /** エラー発生箇所 */
   field: string;
-  /** エラー種別 */
-  errorType: ErrorType;
   /** エラー内容 */
   issue: string;
   /** カスタム */
@@ -34,12 +34,7 @@ export type ErrorDetail = {
 };
 
 /** LastEvaluatedKey */
-export type LastEvaluatedKey = {
-  pk: string;
-  sk: string;
-  gsiPk: string;
-  gsiSk: string;
-};
+export type LastEvaluatedKey = Record<string, unknown> | null;
 
 /** メタデータ並び順種別 */
 export const METADATA_ORDER_BY_TYPE = [

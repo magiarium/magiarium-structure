@@ -16,12 +16,13 @@ export const validateMemberMessage = (message: Message): ValidateResult => {
       success: false,
       error: {
         message: 'メッセージのデータ構造が不正です。',
+        type: 'VALIDATION_ERROR',
         details: toErrorDetails(message, validateMessageResult.error),
       },
     };
   }
   return {
     success: true,
-    results: undefined,
+    data: undefined,
   };
 };

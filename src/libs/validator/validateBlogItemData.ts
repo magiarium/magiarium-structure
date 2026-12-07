@@ -20,6 +20,7 @@ export const validateBlogItemData = (
       success: false,
       error: {
         message: 'ブログアイテムのデータ構造が不正です。',
+        type: 'VALIDATION_ERROR',
         details: toErrorDetails(itemData, validateItemDataResult.error),
       },
     };
@@ -27,6 +28,6 @@ export const validateBlogItemData = (
 
   return {
     success: true,
-    results: undefined,
+    data: undefined,
   };
 };

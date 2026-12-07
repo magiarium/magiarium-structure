@@ -15,12 +15,13 @@ export const validateBlogItemData = (itemData) => {
             success: false,
             error: {
                 message: 'ブログアイテムのデータ構造が不正です。',
+                type: 'VALIDATION_ERROR',
                 details: toErrorDetails(itemData, validateItemDataResult.error),
             },
         };
     }
     return {
         success: true,
-        results: undefined,
+        data: undefined,
     };
 };
