@@ -1,19 +1,18 @@
-import { ItemData } from '../../constans';
 import { ExtractedResource } from '../extractor/type';
 
 /**
- * 抽出済みリソースをアイテムデータに復元する
+ * 抽出済みリソースを元データに復元する
  *
- * @param itemData アイテムデータ
+ * @param originalData 元データ
  * @param resources 抽出済みリソース一覧
- * @returns リソース復元後のアイテムデータ
+ * @returns リソース復元後データ
  */
-export const restoreResources = <T extends ItemData>(
-  itemData: T,
+export const restoreResources = (
+  originalData: object,
   resources: ExtractedResource[]
-): T => {
+) => {
   // 元データを変更しないようにディープコピー
-  const result = structuredClone(itemData);
+  const result = structuredClone(originalData);
 
   resources.forEach(({ fromField, resourcePath }) => {
     const fields = fromField.split('.');
