@@ -4,6 +4,68 @@ import z from 'zod';
  */
 export declare const SCHEMA_TIPTAP_CONTENT: z.ZodType;
 /**
+ * Tiptapマークのスキーマ
+ */
+export declare const SCHEMA_TIPTAP_MARK: z.ZodDiscriminatedUnion<[z.ZodObject<{
+    type: z.ZodLiteral<"bold">;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"italic">;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"strike">;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"code">;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"underline">;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"highlight">;
+    attrs: z.ZodObject<{
+        color: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"rubyText">;
+    attrs: z.ZodObject<{
+        rt: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"inlineQuote">;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"color">;
+    attrs: z.ZodObject<{
+        color: z.ZodString;
+    }, z.core.$strip>;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"kbd">;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"textStyle">;
+    attrs: z.ZodOptional<z.ZodObject<{
+        color: z.ZodOptional<z.ZodString>;
+        backgroundColor: z.ZodOptional<z.ZodString>;
+        fontFamily: z.ZodOptional<z.ZodString>;
+        fontSize: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>, z.ZodObject<{
+    type: z.ZodLiteral<"inlineLink">;
+    attrs: z.ZodObject<{
+        href: z.ZodString;
+        target: z.ZodEnum<{
+            _self: "_self";
+            _parent: "_parent";
+            _top: "_top";
+            _blank: "_blank";
+        }>;
+        rel: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        class: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        icon: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            src: z.ZodString;
+            title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            alt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            uploadedAt: z.ZodString;
+            originalHeight: z.ZodLiteral<32>;
+            originalWidth: z.ZodLiteral<32>;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>;
+}, z.core.$strip>], "type">;
+/**
  * Tiptapパラグラフノードのスキーマ
  */
 export declare const SCHEMA_TIPTAP_NODE_PARAGRAPH: z.ZodObject<{

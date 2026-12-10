@@ -158,7 +158,7 @@ export declare const SCHEMA_MESSAGE: z.ZodObject<{
                 justify: "justify";
             }>>>;
         }, z.core.$strip>>;
-        content: z.ZodOptional<z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        content: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
             type: z.ZodLiteral<"text">;
             text: z.ZodString;
             marks: z.ZodOptional<z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -281,7 +281,7 @@ export declare const SCHEMA_MESSAGE: z.ZodObject<{
                     }, z.core.$strip>>>;
                 }, z.core.$strip>;
             }, z.core.$strip>], "type">>>;
-        }, z.core.$strip>], "type">>>;
+        }, z.core.$strip>], "type">>;
     }, z.core.$strip>, z.ZodObject<{
         type: z.ZodLiteral<"linkCard">;
         attrs: z.ZodObject<{

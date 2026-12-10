@@ -71,7 +71,7 @@ const SCHEMA_TIPTAP_NODE_CODE_BLOCK = z.object({
 /**
  * Tiptapマークのスキーマ
  */
-const SCHEMA_TIPTAP_MARK = z.discriminatedUnion('type', [
+export const SCHEMA_TIPTAP_MARK = z.discriminatedUnion('type', [
     z.object({
         type: z.literal('bold'),
     }),
