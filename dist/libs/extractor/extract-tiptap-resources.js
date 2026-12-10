@@ -1,16 +1,15 @@
 export const extractTiptapResources = (tiptapJson, parentPath) => {
     const results = [];
     const extract = (node, parentField) => {
-        var _a, _b;
         if (!node || typeof node !== 'object')
             return;
         const target = node;
-        // 画像フィギュア
-        if (target.type === 'imageFigure') {
-            const attrs = (_b = (_a = target.content) === null || _a === void 0 ? void 0 : _a[0]) === null || _b === void 0 ? void 0 : _b.attrs;
+        // 画像
+        if (target.type === 'image') {
+            const attrs = target.attrs;
             if (typeof (attrs === null || attrs === void 0 ? void 0 : attrs.src) === 'string') {
                 results.push({
-                    fromField: `${parentField}.content.0.attrs.src`,
+                    fromField: `${parentField}.attrs.src`,
                     resourcePath: attrs.src,
                 });
             }
@@ -57,7 +56,9 @@ export const extractTiptapResources = (tiptapJson, parentPath) => {
         // 子ノードを再帰的に探索
         if (Array.isArray(target.content)) {
             target.content.forEach((child, index) => {
-                extract(child, `${parentField}.content.${index}`);
+                extract(child, parentField === ''
+                    ? `content.${index}`
+                    : `${parentField}.content.${index}`);
             });
         }
     };
