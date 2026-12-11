@@ -1,3 +1,4 @@
+import { EncodedBase64UrlString } from '../../../libs';
 import { DateTimeString } from '../../common';
 import { MemberMessage } from '../../member';
 import { ApiResultBase, LastEvaluatedKey, MessageOrderByType } from '../common';
@@ -17,7 +18,7 @@ export type SearchMemberMessageRequest = {
         /** メッセージ並び順 */
         orderBy?: MessageOrderByType;
         /** 前回検索時最後の主キー */
-        lastEvaluatedKey?: LastEvaluatedKey;
+        lastEvaluatedKey?: EncodedBase64UrlString;
     } | {
         /** 取得上限数 */
         limit?: number;

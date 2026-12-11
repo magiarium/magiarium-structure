@@ -1,3 +1,4 @@
+import { EncodedBase64UrlString } from '../../../libs';
 import { ItemMetadata, ItemType } from '../../item/common';
 import { ApiResultBase, LastEvaluatedKey, MetadataOrderByType } from '../common';
 export type SearchPublicItemMetadataListRequest<T extends ItemType = ItemType> = {
@@ -13,7 +14,7 @@ export type SearchPublicItemMetadataListRequest<T extends ItemType = ItemType> =
         /** 取得上限数 */
         limit?: number;
         /** 前回検索時最後の主キー */
-        lastEvaluatedKey?: LastEvaluatedKey;
+        lastEvaluatedKey?: EncodedBase64UrlString;
     };
 };
 export type SearchPublicItemMetadataListResult<T extends ItemType = ItemType> = ApiResultBase<{
